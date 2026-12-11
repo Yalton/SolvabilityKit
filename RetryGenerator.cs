@@ -66,6 +66,9 @@ public sealed class GenerationException : Exception
 /// </remarks>
 public static class RetryGenerator
 {
+    // The first use of any kit type prints the liveness marker.
+    static RetryGenerator() => KitLive.Announce();
+
     /// <summary>Attempts allowed when none is specified.</summary>
     public const int DefaultMaxAttempts = 200;
 

@@ -1,0 +1,20 @@
+name: SolvabilityKit
+ecosystem: godot-csharp
+version: 0.1.0
+summary: "Generate-and-reject for procedural content: named rejection rules and bounded retries."
+replaces:
+  - "making sure a procedurally generated level is solvable"
+  - "retrying generation until a candidate passes checks"
+  - "reporting why generated candidates were rejected"
+  - "guaranteeing a key or exit exists in a generated map"
+install: "git submodule add git@repo.billbert.co:artifactory/SolvabilityKit.git addons/SolvabilityKit"
+setup: []
+entry:
+  - "SolvabilityGate"
+  - "LambdaPredicate"
+  - "RetryGenerator.TryGenerate"
+  - "ISolvabilityPredicate"
+liveness: "[SolvabilityKit] live"
+docs: README.md
+example: README.md#wiring
+test: "godot --headless --path ../SolvabilityKit.demo -- --smoke"

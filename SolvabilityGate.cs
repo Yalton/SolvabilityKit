@@ -36,6 +36,7 @@ public sealed class LambdaPredicate<T> : ISolvabilityPredicate<T>
 
     public LambdaPredicate(string name, Func<T, bool> rejects)
     {
+        KitLive.Announce();
         Name = string.IsNullOrEmpty(name) ? "unnamed" : name;
         _rejects = rejects ?? throw new ArgumentNullException(nameof(rejects));
     }
@@ -60,6 +61,7 @@ public sealed class SolvabilityGate<T>
 
     public SolvabilityGate(IEnumerable<ISolvabilityPredicate<T>> predicates)
     {
+        KitLive.Announce();
         if (predicates is null) throw new ArgumentNullException(nameof(predicates));
         _predicates = new List<ISolvabilityPredicate<T>>(predicates);
     }
